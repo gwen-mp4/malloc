@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:07:04 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/02 15:45:24 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/03 12:54:12 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,20 +16,50 @@
 # include <stdio.h>
 # include <sys/mman.h>
 # include <stdlib.h>
-# include <stdio.h>
 # include <unistd.h>
+# include <stdbool.h>
 
+/*
+Pagesize of 4096 bytes
+    TINY  - block < 128 bytes  - heap 16 KB
+    SMALL - block < 1024 bytes - heap 128 KB
+    LARGE - block > 1024 bytes
+*/
 # ifdef __linux__
     # define PAGE_SIZE (sysconf(_SC_PAGESIZE) > 0 ? sysconf(_SC_PAGESIZE) : (perror("pagesize"), (exit(EXIT_FAILURE), 0)))
     # define TINY_HEAP_SIZE (4 * PAGE_SIZE)
+    # define TINY_BLOCK_SIZE (TINY_HEAP_SIZE / 128)
     # define SMALL_HEAP_SIZE (32 * PAGE_SIZE)
+    # define SMALL_BLOCK_SIZE (SMALL_HEAP_SIZE / 128)
 # elif defined(__APPLE__)
     # define PAGE_SIZE (getpagesize() > 0 ? getpagesize() : (perror("pagesize"), (exit(EXIT_FAILURE), 0)))
     # define TINY_HEAP_SIZE (4 * PAGE_SIZE)
+    # define TINY_BLOCK_SIZE (TINY_HEAP_SIZE / 128)
     # define SMALL_HEAP_SIZE (32 * PAGE_SIZE)
+    # define SMALL_BLOCK_SIZE (SMALL_HEAP_SIZE / 128)
 # else
     # error "OS not supported."
 # endif
+
+typedef struct s_block {
+    size_t          size;
+    bool            freed;
+    struct s_block  *next;
+} t_block;
+
+typedef struct s_heap {
+    size_t          size;
+    t_block         *blocks;
+    struct s_heap   *next;
+} t_heap;
+
+typedef struct s_allocator {
+    t_heap  *tiny;
+    t_heap  *small;
+    t_heap  *large;
+} t_allocator;
+
+static t_allocator  g_alloc;
 
 void    free(void *ptr);
 void    *malloc(size_t size);
