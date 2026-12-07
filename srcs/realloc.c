@@ -6,11 +6,11 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:06:54 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/02 13:07:59 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/07 12:46:58 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "malloc.h"
+#include "inc/malloc.h"
 
 void    *realloc(void *ptr, size_t size)
 {

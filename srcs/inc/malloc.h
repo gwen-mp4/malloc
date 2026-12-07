@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:07:04 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/03 12:54:12 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/07 14:14:02 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,25 +45,33 @@ typedef struct s_block {
     size_t          size;
     bool            freed;
     struct s_block  *next;
-} t_block;
+}   t_block;
 
 typedef struct s_heap {
     size_t          size;
     t_block         *blocks;
     struct s_heap   *next;
-} t_heap;
+}   t_heap;
 
 typedef struct s_allocator {
     t_heap  *tiny;
     t_heap  *small;
     t_heap  *large;
-} t_allocator;
+}   t_allocator;
 
-static t_allocator  g_alloc;
+extern t_allocator  g_alloc;
+
+t_block	*find_free_block(t_heap *heap, size_t size);
+void	*block_payload(t_block *block);
+
+void	*alloc_tiny(size_t size);
 
 void    free(void *ptr);
+
 void    *malloc(size_t size);
+
 void    *realloc(void *ptr, size_t size);
+
 void    show_alloc_mem();
 
 #endif
