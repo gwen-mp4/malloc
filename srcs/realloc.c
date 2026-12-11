@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:06:54 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/10 14:41:50 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/11 12:29:10 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@ void	*realloc(void *ptr, size_t size)
 	t_heap  *heap;
 	t_block *block;
 
-	write(2, "using realloc\n", 15);
 	if (ptr == NULL)
 		return malloc(size);
 	else if (size == 0) {

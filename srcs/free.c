@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:06:57 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/10 14:38:05 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/11 11:35:18 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@ void	free(void *ptr)
 	t_block *block;
 	t_heap  *heap;
 
-	write(2, "using free\n", 12);
 	if (ptr == NULL)
 		return;
 	heap = g_alloc.tiny;

@@ -6,60 +6,69 @@
 #    By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/02 13:50:48 by gwen              #+#    #+#              #
-#    Updated: 2026/12/07 13:54:59 by gwen             ###   ########.fr        #
+#    Updated: 2026/12/11 13:50:56 by gwen             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = malloc
+# To execute tests: LD_PRELOAD=libft_malloc.so ./a.out
+
+ifeq ($(HOSTTYPE),)
+HOSTTYPE := $(shell uname -m)_$(shell uname -s)
+endif
+
+NAME = libft_malloc_$(HOSTTYPE).so
+LINK = libft_malloc.so
 
 CC = cc
-FLAGS = -Wall -Wextra -Werror
-
+CFLAGS = -Wall -Wextra -Werror -fPIC -MMD -MP
 RM = rm -rf
 
 INC = -I srcs/inc
 
 LIB_DIR = libft/
-LIB_A = libft.a
-LIB = $(LIB_DIR)$(LIB_A)
+LIB = $(LIB_DIR)libft.a
 
 SRC_DIR = srcs/
-SRC = main.c \
-	free.c \
+SRC = free.c \
 	malloc.c \
+	realloc.c \
 	utils/get_block.c \
-	utils/tiny_heap.c \
-
-SRCS = $(addprefix $(SRC_DIR), $(SRC))
+	utils/tiny_heap.c
 
 OBJ_DIR = obj/
-OBJ = $(SRC:.c=.o)
-OBJS = $(addprefix $(OBJ_DIR), $(OBJ))
+OBJS = $(addprefix $(OBJ_DIR), $(SRC:.c=.o))
+DEPS = $(OBJS:.o=.d)
 
-all: $(NAME)
+all: $(LINK)
+
+$(LINK): $(NAME)
+	@ln -sf $(NAME) $(LINK)
 
 $(NAME): $(OBJS) $(LIB)
-	@echo "malloc compiled"
-	@$(CC) $(FLAGS) $(INC) $(OBJS) -L $(LIB_DIR) -lft -o $(NAME)
+	@$(CC) -shared $(OBJS) $(LIB) -o $(NAME)
+	@echo "$(NAME) compiled"
 
 $(OBJ_DIR)%.o: $(SRC_DIR)%.c
 	@mkdir -p $(dir $@)
-	@$(CC) $(FLAGS) -c $< -o $@ $(INC)
+	@$(CC) $(CFLAGS) $(INC) -c $< -o $@
 
-$(LIB):
-	@echo "Making Libft..."
+$(LIB): FORCE
 	@make -sC $(LIB_DIR)
 
+FORCE:
+
 clean:
-	@echo "Cleaned."
 	@$(RM) $(OBJ_DIR)
 	@make -sC $(LIB_DIR) clean
+	@echo "Cleaned."
 
 fclean: clean
-	@echo "Full cleaned."
-	@$(RM) $(NAME)
+	@$(RM) $(NAME) $(LINK)
 	@make -sC $(LIB_DIR) fclean
+	@echo "Full cleaned."
 
 re: fclean all
 
-.PHONY: re clean fclean all
+-include $(DEPS)
+
+.PHONY: all clean fclean re

@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:41:10 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/07 14:28:09 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/11 13:54:03 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,16 +28,17 @@ static t_heap	*create_tiny_heap()
 	heap->next = NULL;
 	heap->size = TINY_HEAP_SIZE;
 
-	block_size = (TINY_HEAP_SIZE - sizeof(t_heap)) / 128;	// Size of a block without counting the heap header
-	block = (t_block *)((char *)memory + sizeof(t_heap));	// Skipping the heap header (metadata) to move to the first block
+	// Round the complete slot (header + payload) up to a 16-byte boundary.
+	block_size = (sizeof(t_block) + TINY_BLOCK_SIZE + 15) & ~(size_t)15;
+	block = (t_block *)((char *)memory + sizeof(t_heap));
 	heap->blocks = block;
-	for (size_t i = 0; i < 128; ++i) {
-		block->size = block_size - sizeof(t_block);		// Same here, skipping the block header to get the usable block
+	for (size_t i = 0; i < TINY_BLOCK_COUNT; ++i) {
+		block->size = TINY_BLOCK_SIZE;
 		block->freed = true;
-		if (i == 127)
+		if (i == TINY_BLOCK_COUNT - 1)
 			block->next = NULL;
 		else
-			block->next = (t_block *)((char *)block + block_size);	// Moving to the next block at 128 bytes
+			block->next = (t_block *)((char *)block + block_size);
 		block = block->next;
 	}
 	heap->next = g_alloc.tiny;
@@ -69,6 +70,5 @@ void	*alloc_tiny(size_t size)
 	if (!block)
 		return NULL;
 	block->freed = false;
-	write(2, "tiny block used\n", 17);
 	return block_payload(block);
 }

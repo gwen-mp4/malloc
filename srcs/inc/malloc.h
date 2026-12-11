@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:07:04 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/10 14:36:44 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/11 13:52:34 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,22 +22,29 @@
 
 /*
 Pagesize of 4096 bytes
-	TINY  - block < 128 bytes  - heap 16 KB
-	SMALL - block < 1024 bytes - heap 128 KB
-	LARGE - block > 1024 bytes
+	BLOCK_COUNT = number of fixed-size slots in each TINY or SMALL heap
+	BLOCK_SIZE  = usable payload size of each slot
+
+	TINY  - 128 blocks of 128 bytes, heap = 6 pages (4096 * 6 = 24576 bytes)
+	SMALL - 128 blocks of 1024 bytes, heap = 34 pages (4096 * 34 = 139264 bytes)
+	LARGE - block > 1024 bytes, heap = multiple of pagesize (4096 * n)
 */
 # ifdef __linux__
 	# define PAGE_SIZE (sysconf(_SC_PAGESIZE) > 0 ? sysconf(_SC_PAGESIZE) : (perror("pagesize"), (exit(EXIT_FAILURE), 0)))
-	# define TINY_HEAP_SIZE (4 * PAGE_SIZE)
-	# define TINY_BLOCK_SIZE (TINY_HEAP_SIZE / 128)
-	# define SMALL_HEAP_SIZE (32 * PAGE_SIZE)
-	# define SMALL_BLOCK_SIZE (SMALL_HEAP_SIZE / 128)
+	# define TINY_BLOCK_COUNT 128
+	# define TINY_BLOCK_SIZE 128
+	# define TINY_HEAP_SIZE (6 * PAGE_SIZE)
+	# define SMALL_BLOCK_COUNT 128
+	# define SMALL_BLOCK_SIZE 1024
+	# define SMALL_HEAP_SIZE (34 * PAGE_SIZE)
 # elif defined(__APPLE__)
 	# define PAGE_SIZE (getpagesize() > 0 ? getpagesize() : (perror("pagesize"), (exit(EXIT_FAILURE), 0)))
-	# define TINY_HEAP_SIZE (4 * PAGE_SIZE)
-	# define TINY_BLOCK_SIZE (TINY_HEAP_SIZE / 128)
-	# define SMALL_HEAP_SIZE (32 * PAGE_SIZE)
-	# define SMALL_BLOCK_SIZE (SMALL_HEAP_SIZE / 128)
+	# define TINY_BLOCK_COUNT 128
+	# define TINY_BLOCK_SIZE 128
+	# define TINY_HEAP_SIZE (6 * PAGE_SIZE)
+	# define SMALL_BLOCK_COUNT 128
+	# define SMALL_BLOCK_SIZE 1024
+	# define SMALL_HEAP_SIZE (34 * PAGE_SIZE)
 # else
 	# error "OS not supported."
 # endif
