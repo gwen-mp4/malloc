@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:07:04 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/11 13:52:34 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/15 12:45:09 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,6 +74,8 @@ t_block	*find_block(t_heap *heap, void *ptr);
 void	*block_payload(t_block *block);
 
 void	*alloc_tiny(size_t size);
+void	*alloc_small(size_t size);
+void	*alloc_large(size_t size);
 
 void    free(void *ptr);
 

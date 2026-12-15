@@ -6,7 +6,7 @@
 #    By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/02 13:50:48 by gwen              #+#    #+#              #
-#    Updated: 2026/12/11 13:50:56 by gwen             ###   ########.fr        #
+#    Updated: 2026/12/15 13:03:00 by gwen             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,7 +33,9 @@ SRC = free.c \
 	malloc.c \
 	realloc.c \
 	utils/get_block.c \
-	utils/tiny_heap.c
+	utils/tiny_heap.c \
+	utils/small_heap.c \
+	utils/large_heap.c \
 
 OBJ_DIR = obj/
 OBJS = $(addprefix $(OBJ_DIR), $(SRC:.c=.o))
