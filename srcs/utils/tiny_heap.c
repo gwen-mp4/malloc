@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:41:10 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/11 13:54:03 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/18 11:33:07 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,10 +30,11 @@ static t_heap	*create_tiny_heap()
 
 	// Round the complete slot (header + payload) up to a 16-byte boundary.
 	block_size = (sizeof(t_block) + TINY_BLOCK_SIZE + 15) & ~(size_t)15;
-	block = (t_block *)((char *)memory + sizeof(t_heap));
+	block = (t_block *)((char *)memory + ((sizeof(t_heap) + 15) & ~(size_t)15));
 	heap->blocks = block;
 	for (size_t i = 0; i < TINY_BLOCK_COUNT; ++i) {
 		block->size = TINY_BLOCK_SIZE;
+		block->used_size = 0;
 		block->freed = true;
 		if (i == TINY_BLOCK_COUNT - 1)
 			block->next = NULL;
@@ -58,6 +59,7 @@ void	*alloc_tiny(size_t size)
 		if (block)
 		{
 			block->freed = false;
+			block->used_size = size;
 			return block_payload(block);
 		}
 		heap = heap->next;
@@ -70,5 +72,6 @@ void	*alloc_tiny(size_t size)
 	if (!block)
 		return NULL;
 	block->freed = false;
+	block->used_size = size;
 	return block_payload(block);
 }

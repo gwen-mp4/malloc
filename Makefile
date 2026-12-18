@@ -6,7 +6,7 @@
 #    By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/02 13:50:48 by gwen              #+#    #+#              #
-#    Updated: 2026/12/15 13:03:00 by gwen             ###   ########.fr        #
+#    Updated: 2026/12/18 12:26:26 by gwen             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -28,6 +28,10 @@ INC = -I srcs/inc
 LIB_DIR = libft/
 LIB = $(LIB_DIR)libft.a
 
+TEST_DIR = srcs/test/
+TEST_BINS = test_runner test_stress_runner test_show_runner
+TEST_LDFLAGS = -L. -Wl,-rpath,'$$ORIGIN' -lft_malloc
+
 SRC_DIR = srcs/
 SRC = free.c \
 	malloc.c \
@@ -36,6 +40,8 @@ SRC = free.c \
 	utils/tiny_heap.c \
 	utils/small_heap.c \
 	utils/large_heap.c \
+	log/print_heap.c \
+	log/show_alloc_mem.c \
 
 OBJ_DIR = obj/
 OBJS = $(addprefix $(OBJ_DIR), $(SRC:.c=.o))
@@ -54,13 +60,22 @@ $(OBJ_DIR)%.o: $(SRC_DIR)%.c
 	@mkdir -p $(dir $@)
 	@$(CC) $(CFLAGS) $(INC) -c $< -o $@
 
+test_runner: $(TEST_DIR)test.c $(LINK)
+	$(CC) $< $(TEST_LDFLAGS) -o $@
+
+test_stress_runner: $(TEST_DIR)test_stress.c $(LINK)
+	$(CC) $< $(TEST_LDFLAGS) -o $@
+
+test_show_runner: $(TEST_DIR)test_show.c $(LINK)
+	$(CC) $< $(TEST_LDFLAGS) -o $@
+
 $(LIB): FORCE
 	@make -sC $(LIB_DIR)
 
 FORCE:
 
 clean:
-	@$(RM) $(OBJ_DIR)
+	@$(RM) $(OBJ_DIR) $(TEST_BINS)
 	@make -sC $(LIB_DIR) clean
 	@echo "Cleaned."
 
@@ -71,6 +86,11 @@ fclean: clean
 
 re: fclean all
 
+test: $(TEST_BINS)
+	LD_PRELOAD=./$(LINK) ./test_runner
+	LD_PRELOAD=./$(LINK) ./test_stress_runner
+	LD_PRELOAD=./$(LINK) ./test_show_runner
+
 -include $(DEPS)
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re test

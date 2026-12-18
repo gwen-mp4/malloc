@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:06:57 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/17 12:06:25 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/18 11:30:20 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ void	free(void *ptr)
 		block = find_block(heap, ptr);
         if (block && block->freed == false) {
             block->freed = true;
+			block->used_size = 0;
             return;
         }
 		heap = heap->next;
@@ -36,6 +37,7 @@ void	free(void *ptr)
 		block = find_block(heap, ptr);
         if (block && block->freed == false) {
             block->freed = true;
+			block->used_size = 0;
             return;
         }
 		heap = heap->next;

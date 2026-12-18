@@ -6,5 +6,6 @@
 **/*.a
 **/*.so
 **/*.d
-test
-test_stress
+test_runner
+test_stress_runner
+test_show_runner

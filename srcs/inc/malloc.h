@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:07:04 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/15 12:45:09 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/18 11:58:36 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include <stdbool.h>
+# include <stdint.h>
 # include "../../libft/libft.h"
 
 /*
@@ -51,6 +52,7 @@ Pagesize of 4096 bytes
 
 typedef struct s_block {
 	size_t          size;
+	size_t          used_size;
 	bool            freed;
 	struct s_block  *next;
 }   t_block;
@@ -68,6 +70,12 @@ typedef struct s_allocator {
 }   t_allocator;
 
 extern t_allocator  g_alloc;
+
+void	write_hex_address(void *ptr);
+void	write_size(size_t size);
+void	print_heap_list(t_heap *heap, const char *name, size_t *total);
+void	print_heap_zone(t_heap *heap, const char *name, size_t *total);
+void	show_alloc_mem(void);
 
 t_block	*find_free_block(t_heap *heap, size_t size);
 t_block	*find_block(t_heap *heap, void *ptr);
