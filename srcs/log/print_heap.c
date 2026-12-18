@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 11:34:50 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/18 11:41:45 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/18 13:11:07 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ static void	print_block(t_block *block, size_t *total)
 	void	*end;
 
 	start = block_payload(block);
-	end = (char *)start + block->used_size - 1;
+	end = (char *)start + block->used_size; // exclusive end address
 	write_hex_address(start);
 	ft_putstr_fd(" - ", STDOUT_FILENO);
 	write_hex_address(end);
