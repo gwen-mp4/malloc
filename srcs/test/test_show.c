@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 11:55:52 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/18 12:15:31 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/18 12:45:37 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ static void	put_size(size_t n)
 
 static void	check(int ok, const char *name)
 {
-	write(1, ok ? "[OK]   " : "[FAIL] ", 7);
+	write(1, ok ? "✅[OK]   " : "❌[FAIL] ", 8);
 	write(1, name, strlen(name));
 	write(1, "\n", 1);
 	if (!ok)

@@ -6,7 +6,7 @@
 #    By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/02 13:50:48 by gwen              #+#    #+#              #
-#    Updated: 2026/12/18 12:26:26 by gwen             ###   ########.fr        #
+#    Updated: 2026/12/18 12:36:38 by gwen             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,6 +15,9 @@
 ifeq ($(HOSTTYPE),)
 HOSTTYPE := $(shell uname -m)_$(shell uname -s)
 endif
+
+COLOUR_YELLOW = $(shell tput setaf 3 2>/dev/null)
+COLOUR_END    = $(shell tput sgr0 2>/dev/null)
 
 NAME = libft_malloc_$(HOSTTYPE).so
 LINK = libft_malloc.so
@@ -87,8 +90,11 @@ fclean: clean
 re: fclean all
 
 test: $(TEST_BINS)
+	@echo "$(COLOUR_YELLOW)Running ./test_runner...$(COLOUR_END)"
 	LD_PRELOAD=./$(LINK) ./test_runner
+	@echo "$(COLOUR_YELLOW)Running ./test_stress_runner...$(COLOUR_END)"
 	LD_PRELOAD=./$(LINK) ./test_stress_runner
+	@echo "$(COLOUR_YELLOW)Running ./test_show_runner...$(COLOUR_END)"
 	LD_PRELOAD=./$(LINK) ./test_show_runner
 
 -include $(DEPS)
