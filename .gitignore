@@ -6,6 +6,5 @@
 **/*.a
 **/*.so
 **/*.d
-test_runner
-test_stress_runner
-test_show_runner
+test_glibc
+test_malloc

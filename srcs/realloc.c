@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:06:54 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/17 11:21:52 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/21 11:57:37 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,13 +30,15 @@ void	*realloc(void *ptr, size_t size)
 		block = find_block(heap, ptr);
 
 		if (block && block->freed == false) {
-			if (block->size >= size)
+			if (block->size >= size) {
+				block->used_size = size;
 				return ptr;
+			}
 			else {
 				void	*new_ptr = malloc(size);
 				if (!new_ptr)
 					return NULL;
-				ft_memcpy(new_ptr, ptr, block->size);
+				ft_memcpy(new_ptr, ptr, block->used_size);
 				free(ptr);
 				return new_ptr;
 			}
@@ -48,13 +50,15 @@ void	*realloc(void *ptr, size_t size)
 		block = find_block(heap, ptr);
 
 		if (block && block->freed == false) {
-			if (block->size >= size)
+			if (block->size >= size) {
+				block->used_size = size;
 				return ptr;
+			}
 			else {
 				void	*new_ptr = malloc(size);
 				if (!new_ptr)
 					return NULL;
-				ft_memcpy(new_ptr, ptr, block->size);
+				ft_memcpy(new_ptr, ptr, block->used_size);
 				free(ptr);
 				return new_ptr;
 			}
@@ -66,13 +70,15 @@ void	*realloc(void *ptr, size_t size)
 		block = find_block(heap, ptr);
 
 		if (block && block->freed == false) {
-			if (block->size >= size)
+			if (block->size >= size) {
+				block->used_size = size;
 				return ptr;
+			}
 			else {
 				void	*new_ptr = malloc(size);
 				if (!new_ptr)
 					return NULL;
-				ft_memcpy(new_ptr, ptr, block->size);
+				ft_memcpy(new_ptr, ptr, block->used_size);
 				free(ptr);
 				return new_ptr;
 			}

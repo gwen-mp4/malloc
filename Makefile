@@ -6,7 +6,7 @@
 #    By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/02 13:50:48 by gwen              #+#    #+#              #
-#    Updated: 2026/12/18 12:36:38 by gwen             ###   ########.fr        #
+#    Updated: 2026/12/21 13:19:03 by gwen             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -32,7 +32,7 @@ LIB_DIR = libft/
 LIB = $(LIB_DIR)libft.a
 
 TEST_DIR = srcs/test/
-TEST_BINS = test_runner test_stress_runner test_show_runner
+TEST_BINS = test_glibc test_malloc
 TEST_LDFLAGS = -L. -Wl,-rpath,'$$ORIGIN' -lft_malloc
 
 SRC_DIR = srcs/
@@ -63,14 +63,11 @@ $(OBJ_DIR)%.o: $(SRC_DIR)%.c
 	@mkdir -p $(dir $@)
 	@$(CC) $(CFLAGS) $(INC) -c $< -o $@
 
-test_runner: $(TEST_DIR)test.c $(LINK)
-	$(CC) $< $(TEST_LDFLAGS) -o $@
+test_glibc: $(TEST_DIR)test_malloc.c
+	$(CC) -O0 -fno-builtin -Wall -Wextra -Werror -DGLIBC_MODE $< -o $@
 
-test_stress_runner: $(TEST_DIR)test_stress.c $(LINK)
-	$(CC) $< $(TEST_LDFLAGS) -o $@
-
-test_show_runner: $(TEST_DIR)test_show.c $(LINK)
-	$(CC) $< $(TEST_LDFLAGS) -o $@
+test_malloc: $(TEST_DIR)test_malloc.c $(LINK)
+	$(CC) -O0 -fno-builtin -Wall -Wextra -Werror $< $(TEST_LDFLAGS) -o $@
 
 $(LIB): FORCE
 	@make -sC $(LIB_DIR)
@@ -89,13 +86,7 @@ fclean: clean
 
 re: fclean all
 
-test: $(TEST_BINS)
-	@echo "$(COLOUR_YELLOW)Running ./test_runner...$(COLOUR_END)"
-	LD_PRELOAD=./$(LINK) ./test_runner
-	@echo "$(COLOUR_YELLOW)Running ./test_stress_runner...$(COLOUR_END)"
-	LD_PRELOAD=./$(LINK) ./test_stress_runner
-	@echo "$(COLOUR_YELLOW)Running ./test_show_runner...$(COLOUR_END)"
-	LD_PRELOAD=./$(LINK) ./test_show_runner
+test: test_glibc test_malloc
 
 -include $(DEPS)
 
