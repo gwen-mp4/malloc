@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:07:04 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/18 11:58:36 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/21 13:38:30 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,8 @@ extern t_allocator  g_alloc;
 
 void	write_hex_address(void *ptr);
 void	write_size(size_t size);
-void	print_heap_list(t_heap *heap, const char *name, size_t *total);
+void	print_heap_zones(t_heap *tiny, t_heap *small, t_heap *large,
+		size_t *total);
 void	print_heap_zone(t_heap *heap, const char *name, size_t *total);
 void	show_alloc_mem(void);
 

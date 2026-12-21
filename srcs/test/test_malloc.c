@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 12:19:27 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/21 13:17:32 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/21 13:30:57 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -763,6 +763,7 @@ static int	has_overlap(const t_slot *slots, int count)
 }
 
 #ifndef GLIBC_MODE
+static char	g_why[256];
 static int	show_matches(const t_slot *slots, int count);
 #endif
 
@@ -826,8 +827,15 @@ static void	stress_once(uint64_t seed, int *ok, int *intact, int *aligned,
 		{
 			*overlap |= has_overlap(slots, SLOTS);
 #ifndef GLIBC_MODE
-			if (!show_matches(slots, SLOTS))
+			if (!show_matches(slots, SLOTS) && *shown)
+			{
 				*shown = 0;
+				put_str("  premier ecart au tour ");
+				put_num((size_t)round);
+				put_str(" : ");
+				put_str(g_why);
+				put_str("\n");
+			}
 #else
 			(void)shown;
 #endif
@@ -1100,11 +1108,34 @@ static int	has_block(const void *p, size_t n, char cat)
 	return (pos != NULL && section_of(pos) == cat);
 }
 
+static void	why(const char *msg, size_t expected, size_t got)
+{
+	char	*d = fmt_str(g_why, msg);
+
+	d = fmt_str(d, " : attendu ");
+	d = fmt_dec(d, expected);
+	d = fmt_str(d, ", obtenu ");
+	d = fmt_dec(d, got);
+	*d = '\0';
+}
+
+static void	why_block(const t_slot *slot)
+{
+	char	*d = fmt_str(g_why, "le bloc de ");
+
+	d = fmt_dec(d, slot->size);
+	d = fmt_str(d, " octets est absent de show_alloc_mem ou dans la mauvaise section (attendue : ");
+	d = fmt_str(d, slot->section == 'T' ? "TINY" : slot->section == 'S' ? "SMALL" : "LARGE");
+	d = fmt_str(d, ")");
+	*d = '\0';
+}
+
+/* Compare show_alloc_mem aux allocations vivantes ; g_why dit pourquoi si ca differe. */
 static int	show_matches(const t_slot *slots, int count)
 {
 	size_t	live = 0;
 	size_t	bytes = 0;
-	int		ok;
+	t_stats	st;
 
 	for (int i = 0; i < count; i++)
 	{
@@ -1113,11 +1144,23 @@ static int	show_matches(const t_slot *slots, int count)
 		live++;
 		bytes += slots[i].size;
 	}
-	ok = state_is(live, bytes);
+	st = snapshot();
+	if (!st.has_total)
+		return (fmt_str(g_why, "ligne \"Total : N bytes\" absente ou illisible")[0] = '\0', 0);
+	if (!st.coherent)
+		return (fmt_str(g_why, "une ligne de bloc est mal formee, ou fin != debut + taille")[0] = '\0', 0);
+	if (!st.sorted)
+		return (fmt_str(g_why, "adresses non croissantes dans une categorie")[0] = '\0', 0);
+	if (st.sum != st.total)
+		return (why("Total different de la somme des lignes", st.sum, st.total), 0);
+	if (st.blocks != g_base.blocks + live)
+		return (why("nombre de lignes de blocs", g_base.blocks + live, st.blocks), 0);
+	if (st.total != g_base.total + bytes)
+		return (why("Total en octets", g_base.total + bytes, st.total), 0);
 	for (int i = 0; i < count; i++)
 		if (slots[i].ptr && !has_block(slots[i].ptr, slots[i].size, slots[i].section))
-			ok = 0;
-	return ok;
+			return (why_block(&slots[i]), 0);
+	return 1;
 }
 
 /* ---------- show_alloc_mem ---------- */
@@ -1543,7 +1586,7 @@ static void	run(const char *title, t_test fn)
 	waitpid(pid, &status, 0);
 	if (WIFSIGNALED(status))
 	{
-		put_str("❌[CRASH] signal ");
+		put_str("[CRASH] signal ");
 		put_num((size_t)WTERMSIG(status));
 		put_str(WTERMSIG(status) == SIGSEGV ? " (SIGSEGV : acces memoire invalide)\n"
 			: WTERMSIG(status) == SIGALRM ? " (SIGALRM : boucle infinie ou trop lent)\n"

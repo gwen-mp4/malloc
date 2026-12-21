@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 11:34:50 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/18 13:11:07 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/21 13:41:07 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,11 +52,40 @@ void	print_heap_zone(t_heap *heap, const char *name, size_t *total)
 	}
 }
 
-void	print_heap_list(t_heap *heap, const char *name, size_t *total)
+static t_heap	*find_next_heap(t_heap *heap, uintptr_t after)
 {
+	t_heap	*next;
+
+	next = NULL;
 	while (heap)
 	{
-		print_heap_zone(heap, name, total);
+		if ((uintptr_t)heap > after
+			&& (!next || (uintptr_t)heap < (uintptr_t)next))
+			next = heap;
 		heap = heap->next;
 	}
+	return (next);
+}
+
+static void	print_heap_list(t_heap *heap, const char *name, size_t *total)
+{
+	uintptr_t	after;
+	t_heap		*next;
+
+	after = 0;
+	next = find_next_heap(heap, after);
+	while (next)
+	{
+		print_heap_zone(next, name, total);
+		after = (uintptr_t)next;
+		next = find_next_heap(heap, after);
+	}
+}
+
+void	print_heap_zones(t_heap *tiny, t_heap *small, t_heap *large,
+		size_t *total)
+{
+	print_heap_list(tiny, "TINY : ", total);
+	print_heap_list(small, "SMALL : ", total);
+	print_heap_list(large, "LARGE : ", total);
 }
