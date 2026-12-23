@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:06:57 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/23 11:45:18 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/23 12:31:44 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,8 @@ static void	*free_heap(t_heap *heap, void *ptr)
 	return NULL;
 }
 
-// My free
-void	free(void *ptr)
+// Private free, realloc() will use this
+void	free_unlocked(void *ptr)
 {
 	t_block *block;
 	t_heap  *heap;
@@ -53,4 +53,12 @@ void	free(void *ptr)
 		}
 		link = &heap->next;
 	}
+}
+
+// Public free (thread-safe)
+void	free(void *ptr)
+{
+	pthread_mutex_lock(&g_pthread_mutex);
+	free_unlocked(ptr);
+	pthread_mutex_unlock(&g_pthread_mutex);
 }

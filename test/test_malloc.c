@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 12:19:27 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/23 11:45:47 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/23 12:16:01 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -1345,22 +1345,21 @@ static void	test_show_realloc(void)
 
 static void	free_garbage(void *victim, size_t n)
 {
-	uintptr_t	v;
+	char	*v = victim;
 
-	v = (uintptr_t)victim;
-	free((void *)(v - 1));
-	free((void *)(v - 8));
-	free((void *)(v - 16));
-	free((void *)(v - 32));
-	free((void *)(v + 1));
-	free((void *)(v + 8));
-	free((void *)(v + 15));
-	free((void *)(v + 16));
-	free((void *)(v + 31));
-	free((void *)(v + 32));
-	free((void *)(v + n / 2));
-	free((void *)(v + n - 1));
-	free((void *)(v + n));
+	free(v - 1);
+	free(v - 8);
+	free(v - 16);
+	free(v - 32);
+	free(v + 1);
+	free(v + 8);
+	free(v + 15);
+	free(v + 16);
+	free(v + 31);
+	free(v + 32);
+	free(v + n / 2);
+	free(v + n - 1);
+	free(v + n);
 }
 
 static void	test_invalid_free(void)

@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:06:54 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/23 11:45:19 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/23 12:35:42 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,8 +38,7 @@ static void	*realloc_heap(t_heap *heap, void *ptr, size_t size)
 	return NULL;
 }
 
-// My realloc
-void	*realloc(void *ptr, size_t size)
+void	*realloc_unlocked(void *ptr, size_t size)
 {
 	void	*result;
 
@@ -59,4 +58,22 @@ void	*realloc(void *ptr, size_t size)
 	if (result)
 		return result;
 	return NULL;
+}
+
+// realloc() uses private and public malloc/free to avoid nested mutex lock
+void	*realloc(void *ptr, size_t size)
+{
+	void	*res;
+
+	pthread_mutex_lock(&g_pthread_mutex);
+	if (ptr == NULL)
+		res = malloc_unlocked(size);
+	else if (size == 0) {
+		free_unlocked(ptr);
+		res = NULL;
+	}
+	else
+		res = realloc_unlocked(ptr, size);
+	pthread_mutex_unlock(&g_pthread_mutex);
+	return res;
 }

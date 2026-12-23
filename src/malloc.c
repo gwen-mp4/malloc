@@ -6,16 +6,14 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:06:47 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/23 11:45:16 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/23 12:30:13 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "malloc.h"
 
-t_allocator	g_alloc = {0};
-
-// My alloc
-void	*malloc(size_t size)
+// Private malloc, realloc() will use this
+void	*malloc_unlocked(size_t size)
 {
 	if (size == 0)
 		return NULL;
@@ -25,4 +23,15 @@ void	*malloc(size_t size)
 		return alloc_small(size);
 	else
 		return alloc_large(size);
+}
+
+// Public malloc (thread-safe)
+void	*malloc(size_t size)
+{
+	void	*res;
+
+	pthread_mutex_lock(&g_pthread_mutex);
+	res = malloc_unlocked(size);
+	pthread_mutex_unlock(&g_pthread_mutex);
+	return res;
 }

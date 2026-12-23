@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:07:04 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/23 11:50:22 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/23 12:32:39 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@
 # include <stdbool.h>
 # include <stdint.h>
 # include <errno.h>
+# include <pthread.h>
 # include "libft.h"
 
 /*
@@ -70,7 +71,8 @@ typedef struct s_allocator {
 	t_heap  *large;
 }   t_allocator;
 
-extern t_allocator  g_alloc;
+extern t_allocator  	g_alloc;
+extern pthread_mutex_t	g_pthread_mutex;
 
 void	write_hex_address(void *ptr);
 void	write_size(size_t size);
@@ -87,10 +89,13 @@ void	*alloc_tiny(size_t size);
 void	*alloc_small(size_t size);
 void	*alloc_large(size_t size);
 
+void	free_unlocked(void *ptr);
 void	free(void *ptr);
 
+void	*malloc_unlocked(size_t size);
 void	*malloc(size_t size);
 
+void	*realloc_unlocked(void *ptr, size_t size);
 void	*realloc(void *ptr, size_t size);
 
 #endif

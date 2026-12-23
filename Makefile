@@ -6,7 +6,7 @@
 #    By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/02 13:50:48 by gwen              #+#    #+#              #
-#    Updated: 2026/12/23 11:45:06 by gwen             ###   ########.fr        #
+#    Updated: 2026/12/23 12:09:20 by gwen             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -39,6 +39,7 @@ SRC_DIR = src/
 SRC = free.c \
 	malloc.c \
 	realloc.c \
+	utils/global_init.c \
 	utils/get_block.c \
 	utils/tiny_heap.c \
 	utils/small_heap.c \
