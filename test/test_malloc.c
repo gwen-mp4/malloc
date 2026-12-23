@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 12:19:27 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/21 13:30:57 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/23 11:45:47 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,8 @@
 **
 ** Compilation (toujours en -O0 : sinon le compilateur peut supprimer des
 ** paires malloc/free qu'il juge inutiles) :
-**   glibc  : cc -O0 -fno-builtin -Wall -Wextra -Werror -DGLIBC_MODE srcs/test/test_malloc.c -o test_glibc
-**   projet : cc -O0 -fno-builtin -Wall -Wextra -Werror srcs/test/test_malloc.c -L. -lft_malloc -Wl,-rpath,'$ORIGIN' -o test_malloc
+**   glibc  : cc -O0 -fno-builtin -Wall -Wextra -Werror -DGLIBC_MODE test/test_malloc.c -o test_glibc
+**   projet : cc -O0 -fno-builtin -Wall -Wextra -Werror test/test_malloc.c -L. -lft_malloc -Wl,-rpath,'$ORIGIN' -o test_malloc
 ** Lancement : (ulimit -v 1000000; ./test_malloc [filtre | demo])
 */
 
@@ -1345,21 +1345,22 @@ static void	test_show_realloc(void)
 
 static void	free_garbage(void *victim, size_t n)
 {
-	char	*v = victim;
+	uintptr_t	v;
 
-	free(v - 1);
-	free(v - 8);
-	free(v - 16);
-	free(v - 32);
-	free(v + 1);
-	free(v + 8);
-	free(v + 15);
-	free(v + 16);
-	free(v + 31);
-	free(v + 32);
-	free(v + n / 2);
-	free(v + n - 1);
-	free(v + n);
+	v = (uintptr_t)victim;
+	free((void *)(v - 1));
+	free((void *)(v - 8));
+	free((void *)(v - 16));
+	free((void *)(v - 32));
+	free((void *)(v + 1));
+	free((void *)(v + 8));
+	free((void *)(v + 15));
+	free((void *)(v + 16));
+	free((void *)(v + 31));
+	free((void *)(v + 32));
+	free((void *)(v + n / 2));
+	free((void *)(v + n - 1));
+	free((void *)(v + n));
 }
 
 static void	test_invalid_free(void)

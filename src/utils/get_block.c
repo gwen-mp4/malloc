@@ -6,11 +6,11 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:39:45 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/10 14:36:04 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/23 11:45:19 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../inc/malloc.h"
+#include "malloc.h"
 
 t_block	*find_free_block(t_heap	*heap, size_t size)
 {

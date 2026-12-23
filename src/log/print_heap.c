@@ -6,11 +6,11 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 11:34:50 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/21 13:41:07 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/23 11:55:14 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../inc/malloc.h"
+#include "malloc.h"
 
 static void	print_block(t_block *block, size_t *total)
 {
@@ -35,12 +35,9 @@ void	print_heap_zone(t_heap *heap, const char *name, size_t *total)
 
 	printed = false;
 	block = heap->blocks;
-	while (block)
-	{
-		if (!block->freed && block->used_size)
-		{
-			if (!printed)
-			{
+	while (block) {
+		if (!block->freed && block->used_size) {
+			if (!printed) {
 				ft_putstr_fd((char *)name, STDOUT_FILENO);
 				write_hex_address(heap);
 				ft_putchar_fd('\n', STDOUT_FILENO);
@@ -57,8 +54,7 @@ static t_heap	*find_next_heap(t_heap *heap, uintptr_t after)
 	t_heap	*next;
 
 	next = NULL;
-	while (heap)
-	{
+	while (heap) {
 		if ((uintptr_t)heap > after
 			&& (!next || (uintptr_t)heap < (uintptr_t)next))
 			next = heap;
@@ -74,8 +70,7 @@ static void	print_heap_list(t_heap *heap, const char *name, size_t *total)
 
 	after = 0;
 	next = find_next_heap(heap, after);
-	while (next)
-	{
+	while (next) {
 		print_heap_zone(next, name, total);
 		after = (uintptr_t)next;
 		next = find_next_heap(heap, after);

@@ -6,11 +6,11 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:06:57 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/21 14:25:06 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/23 11:45:18 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "inc/malloc.h"
+#include "malloc.h"
 
 static void	*free_heap(t_heap *heap, void *ptr)
 {
@@ -46,11 +46,11 @@ void	free(void *ptr)
 	while (*link) {
 		heap = *link;
 		block = find_block(heap, ptr);
-        if (block && block->freed == false) {
+		if (block && block->freed == false) {
 			*link = heap->next;
-            munmap(heap, heap->size);
-            return;
-        }
+			munmap(heap, heap->size);
+			return;
+		}
 		link = &heap->next;
 	}
 }

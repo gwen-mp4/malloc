@@ -6,11 +6,11 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:06:54 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/21 14:21:13 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/23 11:45:19 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "inc/malloc.h"
+#include "malloc.h"
 
 static void	*realloc_heap(t_heap *heap, void *ptr, size_t size)
 {

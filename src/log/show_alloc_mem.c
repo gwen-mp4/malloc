@@ -6,22 +6,21 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 12:38:18 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/21 13:38:33 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/23 11:54:45 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../inc/malloc.h"
+#include "malloc.h"
 
 void	write_hex_address(void *ptr)
 {
-	char		buffer[sizeof(uintptr_t) * 2 + 1];
+	char		buffer[sizeof(uintptr_t) * 2 + 1]; // 16 on 64-bits
 	uintptr_t	address;
 	char		*digit;
 
 	address = (uintptr_t)ptr;
-	digit = buffer + sizeof(buffer);
-	while (address)
-	{
+	digit = buffer + sizeof(buffer); // digit is now at the end of the array
+	while (address) {
 		*--digit = "0123456789ABCDEF"[address % 16];
 		address /= 16;
 	}
@@ -37,8 +36,7 @@ void	write_size(size_t size)
 	char	*digit;
 
 	digit = buffer + sizeof(buffer);
-	do
-	{
+	do {
 		*--digit = '0' + size % 10;
 		size /= 10;
 	} while (size);

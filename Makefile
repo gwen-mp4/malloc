@@ -6,7 +6,7 @@
 #    By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/02 13:50:48 by gwen              #+#    #+#              #
-#    Updated: 2026/12/21 13:19:03 by gwen             ###   ########.fr        #
+#    Updated: 2026/12/23 11:45:06 by gwen             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -26,16 +26,16 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror -fPIC -MMD -MP
 RM = rm -rf
 
-INC = -I srcs/inc
+INC = -I inc -I libft
 
 LIB_DIR = libft/
 LIB = $(LIB_DIR)libft.a
 
-TEST_DIR = srcs/test/
+TEST_DIR = ./test/
 TEST_BINS = test_glibc test_malloc
 TEST_LDFLAGS = -L. -Wl,-rpath,'$$ORIGIN' -lft_malloc
 
-SRC_DIR = srcs/
+SRC_DIR = src/
 SRC = free.c \
 	malloc.c \
 	realloc.c \

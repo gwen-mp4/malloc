@@ -6,13 +6,13 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:41:10 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/18 11:33:07 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/23 11:45:20 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../inc/malloc.h"
+#include "malloc.h"
 
-static t_heap	*create_tiny_heap()
+static t_heap	*create_tiny_heap(void)
 {
 	void	*memory;
 	t_heap	*heap;

@@ -8,3 +8,4 @@
 **/*.d
 test_glibc
 test_malloc
+.vscode

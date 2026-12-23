@@ -6,11 +6,11 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 10:58:32 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/18 11:32:48 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/23 11:54:22 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../inc/malloc.h"
+#include "malloc.h"
 
 static t_heap	*create_large_heap(size_t size)
 {
@@ -30,9 +30,9 @@ static t_heap	*create_large_heap(size_t size)
 	block = (t_block *)((char *)memory + ((sizeof(t_heap) + 15) & ~(size_t)15));
 	block->size = size - ((sizeof(t_heap) + 15) & ~(size_t)15) - sizeof(t_block);
 	block->used_size = 0;
-    block->freed = true;
-    block->next = NULL;
-    heap->blocks = block;
+	block->freed = true;
+	block->next = NULL;
+	heap->blocks = block;
 
 	heap->next = g_alloc.large;
 	g_alloc.large = heap;
@@ -43,17 +43,28 @@ void	*alloc_large(size_t size)
 {
 	t_block	*block;
 	t_heap	*heap;
-
 	size_t	total_pages_size;
+	size_t	header_size;
+	size_t	page_size;
 
-	total_pages_size = ((size + ((sizeof(t_heap) + 15) & ~(size_t)15)
-			+ sizeof(t_block) + PAGE_SIZE - 1) / PAGE_SIZE) * PAGE_SIZE;
+	header_size = ((sizeof(t_heap) + 15) & ~(size_t)15) + sizeof(t_block);
+	page_size = PAGE_SIZE;
+	if (size > SIZE_MAX - header_size
+		|| size + header_size > SIZE_MAX - (page_size - 1)) {
+		errno = ENOMEM;
+		return NULL;
+	}
+	total_pages_size = ((size + header_size + page_size - 1) / page_size)
+		* page_size;
 	heap = create_large_heap(total_pages_size);
 	if (!heap)
 		return NULL;
 	block = find_free_block(heap, size);
-	if (!block)
+	if (!block) {
+		g_alloc.large = heap->next;
+		munmap(heap, heap->size);
 		return NULL;
+	}
 	block->freed = false;
 	block->used_size = size;
 	return block_payload(block);

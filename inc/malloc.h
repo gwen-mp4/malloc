@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:07:04 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/21 13:38:30 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/23 11:50:22 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,8 @@
 # include <unistd.h>
 # include <stdbool.h>
 # include <stdint.h>
-# include "../../libft/libft.h"
+# include <errno.h>
+# include "libft.h"
 
 /*
 Pagesize of 4096 bytes
@@ -86,12 +87,10 @@ void	*alloc_tiny(size_t size);
 void	*alloc_small(size_t size);
 void	*alloc_large(size_t size);
 
-void    free(void *ptr);
+void	free(void *ptr);
 
-void    *malloc(size_t size);
+void	*malloc(size_t size);
 
-void    *realloc(void *ptr, size_t size);
-
-void    show_alloc_mem();
+void	*realloc(void *ptr, size_t size);
 
 #endif
