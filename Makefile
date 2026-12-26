@@ -6,7 +6,7 @@
 #    By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/02 13:50:48 by gwen              #+#    #+#              #
-#    Updated: 2026/12/23 12:09:20 by gwen             ###   ########.fr        #
+#    Updated: 2026/12/26 12:19:29 by gwen             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -32,7 +32,7 @@ LIB_DIR = libft/
 LIB = $(LIB_DIR)libft.a
 
 TEST_DIR = ./test/
-TEST_BINS = test_glibc test_malloc
+TEST_BINS = test_malloc_glibc test_mixed_glibc test_realloc_glibc test_threads_glibc test_malloc test_mixed test_realloc test_threads
 TEST_LDFLAGS = -L. -Wl,-rpath,'$$ORIGIN' -lft_malloc
 
 SRC_DIR = src/
@@ -64,11 +64,29 @@ $(OBJ_DIR)%.o: $(SRC_DIR)%.c
 	@mkdir -p $(dir $@)
 	@$(CC) $(CFLAGS) $(INC) -c $< -o $@
 
-test_glibc: $(TEST_DIR)test_malloc.c
-	$(CC) -O0 -fno-builtin -Wall -Wextra -Werror -DGLIBC_MODE $< -o $@
+test_malloc_glibc: $(TEST_DIR)test_malloc.c $(TEST_DIR)test_common.c
+	$(CC) -O0 -fno-builtin -Wall -Wextra -Werror -DGLIBC_MODE $(TEST_DIR)test_malloc.c $(TEST_DIR)test_common.c -o $@
 
-test_malloc: $(TEST_DIR)test_malloc.c $(LINK)
-	$(CC) -O0 -fno-builtin -Wall -Wextra -Werror $< $(TEST_LDFLAGS) -o $@
+test_mixed_glibc: $(TEST_DIR)test_mixed.c $(TEST_DIR)test_common.c
+	$(CC) -O0 -fno-builtin -Wall -Wextra -Werror -DGLIBC_MODE $(TEST_DIR)test_mixed.c $(TEST_DIR)test_common.c -o $@
+
+test_realloc_glibc: $(TEST_DIR)test_realloc.c $(TEST_DIR)test_common.c
+	$(CC) -O0 -fno-builtin -Wall -Wextra -Werror -DGLIBC_MODE $(TEST_DIR)test_realloc.c $(TEST_DIR)test_common.c -o $@
+
+test_threads_glibc: $(TEST_DIR)test_threads.c $(TEST_DIR)test_common.c
+	$(CC) -O0 -fno-builtin -Wall -Wextra -Werror -pthread -DGLIBC_MODE $(TEST_DIR)test_threads.c $(TEST_DIR)test_common.c -o $@
+
+test_malloc: $(TEST_DIR)test_malloc.c $(TEST_DIR)test_common.c $(LINK)
+	$(CC) -O0 -fno-builtin -Wall -Wextra -Werror $(TEST_DIR)test_malloc.c $(TEST_DIR)test_common.c $(TEST_LDFLAGS) -o $@
+
+test_mixed: $(TEST_DIR)test_mixed.c $(TEST_DIR)test_common.c $(LINK)
+	$(CC) -O0 -fno-builtin -Wall -Wextra -Werror $(TEST_DIR)test_mixed.c $(TEST_DIR)test_common.c $(TEST_LDFLAGS) -o $@
+
+test_realloc: $(TEST_DIR)test_realloc.c $(TEST_DIR)test_common.c $(LINK)
+	$(CC) -O0 -fno-builtin -Wall -Wextra -Werror $(TEST_DIR)test_realloc.c $(TEST_DIR)test_common.c $(TEST_LDFLAGS) -o $@
+
+test_threads: $(TEST_DIR)test_threads.c $(TEST_DIR)test_common.c $(LINK)
+	$(CC) -O0 -fno-builtin -Wall -Wextra -Werror -pthread $(TEST_DIR)test_threads.c $(TEST_DIR)test_common.c $(TEST_LDFLAGS) -o $@
 
 $(LIB): FORCE
 	@make -sC $(LIB_DIR)
@@ -87,7 +105,7 @@ fclean: clean
 
 re: fclean all
 
-test: test_glibc test_malloc
+test: test_malloc_glibc test_mixed_glibc test_realloc_glibc test_threads_glibc test_malloc test_mixed test_realloc test_threads
 
 -include $(DEPS)
 

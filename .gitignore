@@ -6,6 +6,12 @@
 **/*.a
 **/*.so
 **/*.d
-test_glibc
+test_malloc_glibc
 test_malloc
+test_mixed_glibc
+test_mixed
+test_realloc_glibc
+test_realloc
+test_threads_glibc
+test_threads
 .vscode

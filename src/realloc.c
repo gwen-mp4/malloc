@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:06:54 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/23 12:35:42 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/26 12:25:01 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,11 +25,11 @@ static void	*realloc_heap(t_heap *heap, void *ptr, size_t size)
 				return ptr;
 			}
 			else {
-				void	*new_ptr = malloc(size);
+				void	*new_ptr = malloc_unlocked(size);
 				if (!new_ptr)
 					return NULL;
 				ft_memcpy(new_ptr, ptr, block->used_size);
-				free(ptr);
+				free_unlocked(ptr);
 				return new_ptr;
 			}
 		}
@@ -43,9 +43,9 @@ void	*realloc_unlocked(void *ptr, size_t size)
 	void	*result;
 
 	if (ptr == NULL)
-		return malloc(size);
+		return malloc_unlocked(size);
 	else if (size == 0) {
-		free(ptr);
+		free_unlocked(ptr);
 		return NULL;
 	}
 	result = realloc_heap(g_alloc.tiny, ptr, size);
