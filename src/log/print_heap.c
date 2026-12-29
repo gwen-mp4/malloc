@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 11:34:50 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/23 11:55:14 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/29 12:53:56 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,11 +19,11 @@ static void	print_block(t_block *block, size_t *total)
 
 	start = block_payload(block);
 	end = (char *)start + block->used_size; // exclusive end address
-	write_hex_address(start);
+	write_hex_address(1, start);
 	ft_putstr_fd(" - ", STDOUT_FILENO);
-	write_hex_address(end);
+	write_hex_address(1, end);
 	ft_putstr_fd(" : ", STDOUT_FILENO);
-	write_size(block->used_size);
+	write_size(1, block->used_size);
 	ft_putstr_fd(" bytes\n", STDOUT_FILENO);
 	*total += block->used_size;
 }
@@ -39,7 +39,7 @@ void	print_heap_zone(t_heap *heap, const char *name, size_t *total)
 		if (!block->freed && block->used_size) {
 			if (!printed) {
 				ft_putstr_fd((char *)name, STDOUT_FILENO);
-				write_hex_address(heap);
+				write_hex_address(1, heap);
 				ft_putchar_fd('\n', STDOUT_FILENO);
 				printed = true;
 			}

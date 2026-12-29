@@ -6,13 +6,13 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 12:38:18 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/26 12:35:04 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/29 12:53:18 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "malloc.h"
 
-void	write_hex_address(void *ptr)
+void	write_hex_address(int fd, void *ptr)
 {
 	char		buffer[sizeof(uintptr_t) * 2 + 1]; // 16 on 64-bits
 	uintptr_t	address;
@@ -26,11 +26,11 @@ void	write_hex_address(void *ptr)
 	}
 	if (digit == buffer + sizeof(buffer))
 		*--digit = '0';
-	ft_putstr_fd("0x", STDOUT_FILENO);
-	write(STDOUT_FILENO, digit, buffer + sizeof(buffer) - digit);
+	ft_putstr_fd("0x", fd);
+	write(fd, digit, buffer + sizeof(buffer) - digit);
 }
 
-void	write_size(size_t size)
+void	write_size(int fd, size_t size)
 {
 	char	buffer[sizeof(size_t) * 3 + 1];
 	char	*digit;
@@ -40,7 +40,7 @@ void	write_size(size_t size)
 		*--digit = '0' + size % 10;
 		size /= 10;
 	} while (size);
-	write(STDOUT_FILENO, digit, buffer + sizeof(buffer) - digit);
+	write(fd, digit, buffer + sizeof(buffer) - digit);
 }
 
 
@@ -52,7 +52,7 @@ void	show_alloc_mem(void)
 	total = 0;
 	print_heap_zones(g_alloc.tiny, g_alloc.small, g_alloc.large, &total);
 	ft_putstr_fd("Total : ", STDOUT_FILENO);
-	write_size(total);
+	write_size(1, total);
 	ft_putstr_fd(" bytes\n", STDOUT_FILENO);
 	pthread_mutex_unlock(&g_pthread_mutex);
 }

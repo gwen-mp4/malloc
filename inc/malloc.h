@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:07:04 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/23 12:32:39 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/29 13:14:53 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,17 +65,36 @@ typedef struct s_heap {
 	struct s_heap   *next;
 }   t_heap;
 
+typedef struct s_config {
+	bool	initialized;
+    bool    scribble;        // MALLOC_SCRIBBLE
+    bool    trace;           // MALLOC_TRACE
+    bool    abort_on_error;  // MALLOC_ABORT
+	bool	fail_enabled;
+    size_t  fail_after;      // MALLOC_FAIL_AFTER, 0 = disabled
+    size_t  alloc_count;     // counter for fail_after
+}	t_config;
+
 typedef struct s_allocator {
-	t_heap  *tiny;
-	t_heap  *small;
-	t_heap  *large;
+	t_heap  	*tiny;
+	t_heap  	*small;
+	t_heap  	*large;
+	t_config	config;
 }   t_allocator;
 
 extern t_allocator  	g_alloc;
 extern pthread_mutex_t	g_pthread_mutex;
 
-void	write_hex_address(void *ptr);
-void	write_size(size_t size);
+void	init_config(void);
+void	write_str(int fd, const char *s);
+bool	debug_should_fail(void);
+void	debug_on_alloc(void *ptr, size_t size);
+void	trace_malloc(size_t size, void *ptr);
+void	fill_bytes(void *ptr, unsigned char value, size_t n);
+void	fatal(const char *msg, void *ptr);
+
+void	write_hex_address(int fd, void *ptr);
+void	write_size(int fd, size_t size);
 void	print_heap_zones(t_heap *tiny, t_heap *small, t_heap *large,
 		size_t *total);
 void	print_heap_zone(t_heap *heap, const char *name, size_t *total);

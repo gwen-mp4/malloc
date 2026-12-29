@@ -6,7 +6,7 @@
 #    By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/02 13:50:48 by gwen              #+#    #+#              #
-#    Updated: 2026/12/26 12:19:29 by gwen             ###   ########.fr        #
+#    Updated: 2026/12/29 13:09:37 by gwen             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,9 +15,6 @@
 ifeq ($(HOSTTYPE),)
 HOSTTYPE := $(shell uname -m)_$(shell uname -s)
 endif
-
-COLOUR_YELLOW = $(shell tput setaf 3 2>/dev/null)
-COLOUR_END    = $(shell tput sgr0 2>/dev/null)
 
 NAME = libft_malloc_$(HOSTTYPE).so
 LINK = libft_malloc.so
@@ -40,6 +37,8 @@ SRC = free.c \
 	malloc.c \
 	realloc.c \
 	utils/global_init.c \
+	utils/debug_utils.c \
+	utils/debug.c \
 	utils/get_block.c \
 	utils/tiny_heap.c \
 	utils/small_heap.c \
