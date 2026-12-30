@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 12:38:18 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/29 12:53:18 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/30 13:02:22 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ void	show_alloc_mem(void)
 	total = 0;
 	print_heap_zones(g_alloc.tiny, g_alloc.small, g_alloc.large, &total);
 	ft_putstr_fd("Total : ", STDOUT_FILENO);
-	write_size(1, total);
+	write_size(STDOUT_FILENO, total);
 	ft_putstr_fd(" bytes\n", STDOUT_FILENO);
 	pthread_mutex_unlock(&g_pthread_mutex);
 }

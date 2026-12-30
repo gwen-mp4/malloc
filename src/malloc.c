@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:06:47 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/29 13:07:44 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/30 13:38:58 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@ void	*malloc_unlocked(size_t size)
 {
 	void	*res;
 
-	init_config();
 	if (size == 0)
 		return NULL;
 	if (debug_should_fail())
@@ -39,6 +38,7 @@ void	*malloc(size_t size)
 	void	*res;
 
 	pthread_mutex_lock(&g_pthread_mutex);
+	init_config();
 	res = malloc_unlocked(size);
 	trace_malloc(size, res);
 	pthread_mutex_unlock(&g_pthread_mutex);

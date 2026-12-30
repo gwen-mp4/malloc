@@ -14,4 +14,6 @@ test_realloc_glibc
 test_realloc
 test_threads_glibc
 test_threads
+demo
+demo.c
 .vscode

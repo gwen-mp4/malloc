@@ -6,7 +6,7 @@
 #    By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/02 13:50:48 by gwen              #+#    #+#              #
-#    Updated: 2026/12/29 13:09:37 by gwen             ###   ########.fr        #
+#    Updated: 2026/12/30 13:45:40 by gwen             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -36,9 +36,13 @@ SRC_DIR = src/
 SRC = free.c \
 	malloc.c \
 	realloc.c \
+	debug/debug_free.c \
+	debug/debug_malloc.c \
+	debug/debug_realloc.c \
+	debug/debug_utils.c \
+	debug/debug_utils2.c \
+	debug/debug.c \
 	utils/global_init.c \
-	utils/debug_utils.c \
-	utils/debug.c \
 	utils/get_block.c \
 	utils/tiny_heap.c \
 	utils/small_heap.c \

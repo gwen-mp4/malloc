@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:07:04 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/29 13:14:53 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/30 13:46:47 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,13 +85,24 @@ typedef struct s_allocator {
 extern t_allocator  	g_alloc;
 extern pthread_mutex_t	g_pthread_mutex;
 
-void	init_config(void);
 void	write_str(int fd, const char *s);
+void	write_ptr(int fd, void *ptr);
+void	fill_bytes(void *ptr, unsigned char value, size_t n);
+void	debug_error(const char *msg, void *ptr);
+bool	env_flag(const char *name);
+size_t	parse_count(const char *s);
+
 bool	debug_should_fail(void);
+void	fatal(const char *msg, void *ptr);
+void	init_config(void);
+
 void	debug_on_alloc(void *ptr, size_t size);
 void	trace_malloc(size_t size, void *ptr);
-void	fill_bytes(void *ptr, unsigned char value, size_t n);
-void	fatal(const char *msg, void *ptr);
+
+void	trace_free(void *ptr);
+void	debug_on_free(void *ptr, size_t capacity);
+
+void	trace_realloc(void *old, size_t size, void *res);
 
 void	write_hex_address(int fd, void *ptr);
 void	write_size(int fd, size_t size);

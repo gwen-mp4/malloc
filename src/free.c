@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:06:57 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/23 12:31:44 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/30 13:36:38 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ static void	*free_heap(t_heap *heap, void *ptr)
 		block = find_block(heap, ptr);
 
 		if (block && block->freed == false) {
+			debug_on_free(ptr, block->size);
 			block->freed = true;
 			block->used_size = 0;
 			return ptr;
@@ -53,12 +54,15 @@ void	free_unlocked(void *ptr)
 		}
 		link = &heap->next;
 	}
+	debug_error("free(): invalid pointer or double free", ptr);
 }
 
 // Public free (thread-safe)
 void	free(void *ptr)
 {
 	pthread_mutex_lock(&g_pthread_mutex);
+	init_config();
+	trace_free(ptr);
 	free_unlocked(ptr);
 	pthread_mutex_unlock(&g_pthread_mutex);
 }

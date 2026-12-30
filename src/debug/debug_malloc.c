@@ -1,35 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   debug.c                                            :+:      :+:    :+:   */
+/*   debug_malloc.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/29 12:40:42 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/29 13:16:30 by gwen             ###   ########.fr       */
+/*   Created: 2026/12/30 12:44:54 by gwen              #+#    #+#             */
+/*   Updated: 2026/12/30 13:01:22 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "malloc.h"
-
-bool	debug_should_fail(void)
-{
-	t_config	*config;
-
-	config = &g_alloc.config;
-	return (config->fail_enabled && config->alloc_count >= config->fail_after);
-}
-
-void	fill_bytes(void *ptr, unsigned char value, size_t n)
-{
-	unsigned char	*bytes;
-	size_t			i;
-
-	bytes = (unsigned char *)ptr;
-	i = 0;
-	while (i < n)
-		bytes[i++] = value;
-}
 
 void	debug_on_alloc(void *ptr, size_t size)
 {
@@ -42,22 +23,12 @@ void	trace_malloc(size_t size, void *ptr)
 {
 	if (!g_alloc.config.trace)
 		return ;
-    write_str(2, "malloc(");
-	write_size(2, size);
-	write_str(2, ") = ");
+    write_str(STDERR_FILENO, "malloc(");
+	write_size(STDERR_FILENO, size);
+	write_str(STDERR_FILENO, ") = ");
 	if (ptr)
-		write_hex_address(2, ptr);
+		write_hex_address(STDERR_FILENO, ptr);
 	else
-		write_str(2, "NULL");
-	write_str(2, "\n");
-}
-
-void	fatal(const char *msg, void *ptr)
-{
-	write_str(2, "libft_malloc: ");
-	write_str(2, msg);
-	write_str(2, " ");
-	write_hex_address(2, ptr);
-	write_str(2, "\n");
-	abort();
+		write_str(STDERR_FILENO, "NULL");
+	write_str(STDERR_FILENO, "\n");
 }

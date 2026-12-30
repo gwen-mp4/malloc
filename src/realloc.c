@@ -6,7 +6,7 @@
 /*   By: gwen <gwen@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:06:54 by gwen              #+#    #+#             */
-/*   Updated: 2026/12/26 12:25:01 by gwen             ###   ########.fr       */
+/*   Updated: 2026/12/30 13:39:32 by gwen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,7 @@ void	*realloc_unlocked(void *ptr, size_t size)
 	result = realloc_heap(g_alloc.large, ptr, size);
 	if (result)
 		return result;
+	debug_error("realloc(): invalid pointer", ptr);
 	return NULL;
 }
 
@@ -66,6 +67,7 @@ void	*realloc(void *ptr, size_t size)
 	void	*res;
 
 	pthread_mutex_lock(&g_pthread_mutex);
+	init_config();
 	if (ptr == NULL)
 		res = malloc_unlocked(size);
 	else if (size == 0) {
@@ -74,6 +76,7 @@ void	*realloc(void *ptr, size_t size)
 	}
 	else
 		res = realloc_unlocked(ptr, size);
+	trace_realloc(ptr, size, res);
 	pthread_mutex_unlock(&g_pthread_mutex);
 	return res;
 }
